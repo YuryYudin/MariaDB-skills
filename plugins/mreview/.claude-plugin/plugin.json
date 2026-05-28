@@ -1,0 +1,12 @@
+{
+  "name": "mreview",
+  "version": "0.1.0",
+  "description": "Code-review orchestration for MariaDB Server. Reviews uncommitted/staged changes, local commits, ranges, branches, or GitHub PRs against the project rulebook and reviewer profiles. Three strictness tiers (quick/standard/deep). Produces a verdict + structured findings report. Used as the Phase 7.5 auto-review delegate for mfix.",
+  "author": {
+    "name": "Yury Yudin",
+    "url": "https://github.com/YuryYudin"
+  },
+  "homepage": "https://github.com/YuryYudin/MariaDB-skills",
+  "license": "MIT",
+  "keywords": ["mariadb", "mariadb-server", "code-review", "pr-review", "rulebook"]
+}

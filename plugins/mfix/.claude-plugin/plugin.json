@@ -1,0 +1,12 @@
+{
+  "name": "mfix",
+  "version": "0.1.0",
+  "description": "End-to-end MariaDB MDEV bug-fix workflow. Walks a JIRA MDEV ticket from URL to a properly-formatted PR with regression test through 9 gated phases. Resolves project docs via .claude/project.yaml or auto-detect; supports both in-tree and external (MariaDB-skills marketplace) doc layouts.",
+  "author": {
+    "name": "Yury Yudin",
+    "url": "https://github.com/YuryYudin"
+  },
+  "homepage": "https://github.com/YuryYudin/MariaDB-skills",
+  "license": "MIT",
+  "keywords": ["mariadb", "mariadb-server", "mdev", "bugfix", "jira", "workflow"]
+}

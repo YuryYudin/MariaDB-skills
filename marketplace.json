@@ -1,0 +1,27 @@
+{
+  "name": "MariaDB-skills",
+  "version": "0.1.0",
+  "description": "Skills, plugins and reference docs for MariaDB Server and GridGain engineering work in Claude Code.",
+  "owner": {
+    "name": "YuryYudin",
+    "url": "https://github.com/YuryYudin/MariaDB-skills"
+  },
+  "plugins": [
+    {
+      "name": "mfix",
+      "source": "./plugins/mfix",
+      "version": "0.1.0",
+      "description": "End-to-end MDEV bug-fix workflow for MariaDB Server. Walks a JIRA MDEV ticket from URL to a properly-formatted PR with regression test, gated 9-phase workflow, automated review pass.",
+      "category": ["workflow", "mariadb"],
+      "tags": ["mariadb-server", "bugfix", "jira", "mdev"]
+    },
+    {
+      "name": "mreview",
+      "source": "./plugins/mreview",
+      "version": "0.1.0",
+      "description": "Code-review orchestration for MariaDB Server. Reviews uncommitted/staged changes, local commits, ranges, branches, or GitHub PRs against the project rulebook. Three strictness tiers (quick/standard/deep).",
+      "category": ["review", "mariadb"],
+      "tags": ["mariadb-server", "code-review", "pr-review"]
+    }
+  ]
+}

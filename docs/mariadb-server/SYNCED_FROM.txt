@@ -1,0 +1,10 @@
+This directory is a snapshot from a MariaDB-server clone.
+
+Source:    /home/ggtest/Work/GridGain/MariaDB-server
+Ref:       main
+Commit:    c91bfb112968717fc1b4c96d1b93d0ecbf16aaba
+Synced at: 2026-05-28T19:29:23Z
+Script:    bin/sync-from-mariadb-server.sh
+
+Do not edit this directory directly. Edit on the MariaDB-server clone's
+canonical branch, then re-run the sync script.

@@ -1,0 +1,17 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local working caches (e.g. mfix per-ticket dirs if accidentally created here)
+.cache/
+*.log
+
+# Python virtualenvs (none expected, but defensive)
+.venv/
+__pycache__/
+*.pyc
