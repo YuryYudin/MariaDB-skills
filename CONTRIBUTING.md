@@ -26,7 +26,7 @@ plugins/<name>/
 }
 ```
 
-Then add an entry to `marketplace.json`:
+Then add an entry to `.claude-plugin/marketplace.json`:
 
 ```json
 {
@@ -86,13 +86,13 @@ git tag -a v0.1.1 -m "Description of what changed"
 git push origin v0.1.1
 ```
 
-`marketplace.json` carries the same version as the tag. Engineers can pin
+`.claude-plugin/marketplace.json` carries the same version as the tag. Engineers can pin
 via `/plugin marketplace add YuryYudin/MariaDB-skills@v0.1.1`.
 
 Semantic-versioning intent:
 
 - **MAJOR**: breaking change to plugin manifest format, resolver contract,
-  or marketplace.json schema.
+  or .claude-plugin/marketplace.json schema.
 - **MINOR**: new plugin, new docs/<project>/, new feature in an existing
   plugin.
 - **PATCH**: bug fix in a plugin or doc, sync from a canonical source,

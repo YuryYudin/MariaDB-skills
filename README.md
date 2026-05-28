@@ -115,7 +115,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Roughly:
 
 - New plugin: add `plugins/<name>/` with `.claude-plugin/plugin.json` and a SKILL.md
   (or commands, agents, hooks per the Claude Code plugin format); register it
-  in `marketplace.json`.
+  in `.claude-plugin/marketplace.json`.
 - New project's docs: add `docs/<project>/` with `review/`, `reference/`,
   `playbooks/`, `reviewers/`, `trees/` subdirs; extend the auto-detect table
   in plugins that should learn about it.
