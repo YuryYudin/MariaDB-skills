@@ -18,7 +18,7 @@ In Claude Code:
 Pin to a tagged release if you want stability:
 
 ```text
-/plugin marketplace add YuryYudin/MariaDB-skills@v0.1.0
+/plugin marketplace add YuryYudin/MariaDB-skills@v0.1.1
 ```
 
 ## Plugins
@@ -87,7 +87,7 @@ moves together at each tag. Engineers register the marketplace at a tag for
 stability or at HEAD for latest:
 
 ```text
-/plugin marketplace add YuryYudin/MariaDB-skills@v0.1.0    # pinned
+/plugin marketplace add YuryYudin/MariaDB-skills@v0.1.1    # pinned
 /plugin marketplace add YuryYudin/MariaDB-skills           # main, latest
 ```
 
@@ -124,7 +124,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Roughly:
 
 ## Repo status
 
-v0.1.0 lands the initial mfix + mreview pair plus the MariaDB-server doc
-snapshot. The marketplace is in flux — expect the plugin manifest format,
-resolver behavior, and doc layout to evolve through v0.x. Pinning to a tag
-is recommended for any consumer who doesn't want surprises.
+The marketplace is in flux — expect the plugin manifest format, resolver
+behavior, and doc layout to evolve through v0.x. Pinning to a tag is
+recommended for any consumer who doesn't want surprises.
+
+### v0.1.1 — install / resolver bug-fix
+
+- `resolve-docs.sh` now auto-detects the marketplace clone via a 3-step
+  cascade: `$MARIADB_SKILLS_DIR` env var → source-tree (5 levels up) →
+  `~/.claude/plugins/marketplaces/<name>/`. Earlier behaviour assumed the
+  marketplace was at the 5-level-up location only, which broke when running
+  from an installed plugin (whose cache dir doesn't carry `docs/`).
+- SKILL.md Phase 0 resolver discovery rewritten to use a glob-based cascade
+  instead of `$0` / `$BASH_SOURCE[0]` expressions, which got
+  variable-substituted by the Skill renderer when args started with a word.
+- Same fix in mreview's `setup-workdir.sh`-discovery block.
+
+### v0.1.0 — initial drop
+
+mfix + mreview as installable plugins, MariaDB-server doc snapshot at
+`docs/mariadb-server/`, the manual sync script, marketplace catalog.

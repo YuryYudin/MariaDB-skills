@@ -93,12 +93,19 @@ The target-id is **not** functionally significant — it only names a cache dire
 ### Run the helper
 
 ```sh
-WORK_DIR=$(bash $(dirname "$0")/lib/setup-workdir.sh <target-id>)
+# Find setup-workdir.sh — it lives at lib/setup-workdir.sh next to this SKILL.md.
+# Check candidate install locations in order; first hit wins.
+SETUP=
+for cand in \
+    "$HOME/.claude/plugins/cache/MariaDB-skills/mreview"/*/skills/mreview/lib/setup-workdir.sh \
+    .claude/skills/mreview/lib/setup-workdir.sh ; do
+  [ -x "$cand" ] && SETUP="$cand" && break
+done
+[ -n "$SETUP" ] || { echo "ERROR: mreview setup-workdir.sh not found" >&2; exit 1; }
+
+WORK_DIR=$(bash "$SETUP" <target-id>)
 export MREVIEW_WORK_DIR="$WORK_DIR"
 ```
-
-When installed as a plugin the canonical path is
-`~/.claude/plugins/mreview/skills/mreview/lib/setup-workdir.sh`.
 
 `setup-workdir.sh` is idempotent. It:
 

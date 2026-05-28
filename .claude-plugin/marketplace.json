@@ -10,7 +10,7 @@
     {
       "name": "mfix",
       "description": "End-to-end MDEV bug-fix workflow for MariaDB Server. Walks a JIRA MDEV ticket from URL to a properly-formatted PR with regression test, gated 9-phase workflow, automated review pass.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Yury Yudin"
       },
@@ -22,7 +22,7 @@
     {
       "name": "mreview",
       "description": "Code-review orchestration for MariaDB Server. Reviews uncommitted/staged changes, local commits, ranges, branches, or GitHub PRs against the project rulebook. Three strictness tiers (quick/standard/deep).",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Yury Yudin"
       },

@@ -28,10 +28,13 @@
 #   ...
 #   TREES     = $MARKETPLACE/docs/<project>/trees   (so CLAUDE.md is $TREES/CLAUDE.md)
 #
-# Marketplace location is auto-detected. By default the script assumes it is
-# itself installed at $MARKETPLACE/plugins/<name>/skills/<skill>/lib/, so
-# $MARKETPLACE = three levels up. Override via MARIADB_SKILLS_DIR if needed
-# (e.g. when running directly from a clone instead of an installed plugin).
+# Marketplace location is auto-detected. The script looks in (first match wins):
+#   1. $MARIADB_SKILLS_DIR  — explicit override
+#   2. 5 levels up from the script — works when running from a source-tree
+#      checkout of YuryYudin/MariaDB-skills (plugins/<n>/skills/<s>/lib/ → root)
+#   3. ~/.claude/plugins/marketplaces/<marketplace-name>/ — works when running
+#      from the installed plugin location (cache/<marketplace>/<plugin>/<ver>/...
+#      doesn't carry the docs/ tree; the marketplaces/ clone does)
 set -euo pipefail
 
 PROJECT_REPO="${1:-$(pwd)}"
@@ -42,16 +45,67 @@ if ! cd "$PROJECT_REPO" 2>/dev/null; then
 fi
 PROJECT_REPO="$(pwd)"
 
-# Locate the marketplace root (containing docs/<project>/ subdirs)
-if [ -n "${MARIADB_SKILLS_DIR:-}" ]; then
-  MARKETPLACE="$MARIADB_SKILLS_DIR"
-else
-  SCRIPT="$(readlink -f "${BASH_SOURCE[0]}")"
-  # plugins/<name>/skills/<skill>/lib/ → marketplace root is 5 levels up
-  MARKETPLACE="$(cd "$(dirname "$SCRIPT")/../../../../.." && pwd)"
-fi
-
 err() { echo "resolve-docs: $*" >&2; }
+
+# Locate the marketplace root (containing docs/<project>/ subdirs)
+resolve_marketplace() {
+  # 1. Explicit override
+  if [ -n "${MARIADB_SKILLS_DIR:-}" ]; then
+    [ -d "$MARIADB_SKILLS_DIR/docs" ] || {
+      err "MARIADB_SKILLS_DIR=$MARIADB_SKILLS_DIR has no docs/ subdir"
+      exit 1
+    }
+    echo "$MARIADB_SKILLS_DIR"
+    return
+  fi
+
+  local script
+  script="$(readlink -f "${BASH_SOURCE[0]}")"
+
+  # 2. Source-tree checkout: plugins/<n>/skills/<s>/lib/ → 5 levels up gives
+  # the marketplace repo root, which has docs/ next to plugins/.
+  local cand_dev
+  cand_dev="$(cd "$(dirname "$script")/../../../../.." 2>/dev/null && pwd)" || true
+  if [ -n "$cand_dev" ] && [ -d "$cand_dev/docs" ] && [ -d "$cand_dev/plugins" ]; then
+    echo "$cand_dev"
+    return
+  fi
+
+  # 3. Installed plugin: cache/<marketplace-name>/<plugin>/<ver>/skills/<s>/lib/
+  # → 5 levels up gives cache/<marketplace-name>/ which is a per-plugin cache
+  # dir (no docs/). Derive the marketplace name from its basename and look in
+  # ~/.claude/plugins/marketplaces/<marketplace-name>/ which carries the full
+  # repo clone with the docs/ tree.
+  local marketplace_name cand_installed
+  marketplace_name="$(basename "$cand_dev" 2>/dev/null)"
+  cand_installed="$HOME/.claude/plugins/marketplaces/$marketplace_name"
+  if [ -d "$cand_installed/docs" ]; then
+    echo "$cand_installed"
+    return
+  fi
+
+  # 4. Last-ditch: scan ~/.claude/plugins/marketplaces/ for a clone that has
+  # docs/ AND a plugins/ entry matching this script's containing plugin.
+  local script_plugin
+  script_plugin="$(echo "$script" | sed -E 's|.*/plugins/([^/]+)/.*|\1|')"
+  if [ -d "$HOME/.claude/plugins/marketplaces" ]; then
+    local entry
+    for entry in "$HOME/.claude/plugins/marketplaces"/*; do
+      if [ -d "$entry/docs" ] && [ -d "$entry/plugins/$script_plugin" ]; then
+        echo "$entry"
+        return
+      fi
+    done
+  fi
+
+  err "marketplace clone with docs/ not found"
+  err "  tried: $cand_dev (source tree)"
+  err "         $cand_installed (installed plugin)"
+  err "  set MARIADB_SKILLS_DIR to point at a clone of YuryYudin/MariaDB-skills"
+  exit 1
+}
+
+MARKETPLACE="$(resolve_marketplace)"
 
 # Tiny YAML reader: grep first 'key: value' line, strip comments and quotes.
 read_yaml_value() {

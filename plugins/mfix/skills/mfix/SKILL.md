@@ -38,11 +38,15 @@ DOCS_DIR="$WORK_DIR/docs"
 mkdir -p "$RULEBOOK_DIR" "$DOCS_DIR"
 
 # Resolve which project this is and where its docs live (in-tree vs marketplace).
-# resolve-docs.sh lives next to this SKILL.md in lib/.
-RESOLVER="$(dirname "$(readlink -f "$0" 2>/dev/null || echo "${BASH_SOURCE[0]}")")/lib/resolve-docs.sh"
-# When invoked via the Skill tool (not a script), $0 is the shell — fall back to
-# the canonical installed location:
-[ -x "$RESOLVER" ] || RESOLVER="$HOME/.claude/plugins/mfix/skills/mfix/lib/resolve-docs.sh"
+# resolve-docs.sh lives at lib/resolve-docs.sh relative to this SKILL.md.
+# Search candidate install locations in order; first hit wins.
+RESOLVER=
+for cand in \
+    "$HOME/.claude/plugins/cache/MariaDB-skills/mfix"/*/skills/mfix/lib/resolve-docs.sh \
+    .claude/skills/mfix/lib/resolve-docs.sh ; do
+  [ -x "$cand" ] && RESOLVER="$cand" && break
+done
+[ -n "$RESOLVER" ] || { echo "ERROR: mfix resolve-docs.sh not found" >&2; exit 1; }
 eval "$("$RESOLVER" "$(pwd)")"
 
 # Cache the rulebook into $WORK_DIR/rulebook/ so it survives branch switches
