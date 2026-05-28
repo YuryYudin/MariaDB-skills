@@ -1,6 +1,6 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "MariaDB-skills",
-  "version": "0.1.0",
   "description": "Skills, plugins and reference docs for MariaDB Server and GridGain engineering work in Claude Code.",
   "owner": {
     "name": "YuryYudin",
@@ -9,19 +9,27 @@
   "plugins": [
     {
       "name": "mfix",
-      "source": "./plugins/mfix",
-      "version": "0.1.0",
       "description": "End-to-end MDEV bug-fix workflow for MariaDB Server. Walks a JIRA MDEV ticket from URL to a properly-formatted PR with regression test, gated 9-phase workflow, automated review pass.",
-      "category": ["workflow", "mariadb"],
-      "tags": ["mariadb-server", "bugfix", "jira", "mdev"]
+      "version": "0.1.0",
+      "author": {
+        "name": "Yury Yudin"
+      },
+      "category": "workflow",
+      "tags": ["mariadb-server", "bugfix", "jira", "mdev"],
+      "source": "./plugins/mfix",
+      "homepage": "https://github.com/YuryYudin/MariaDB-skills/tree/main/plugins/mfix"
     },
     {
       "name": "mreview",
-      "source": "./plugins/mreview",
-      "version": "0.1.0",
       "description": "Code-review orchestration for MariaDB Server. Reviews uncommitted/staged changes, local commits, ranges, branches, or GitHub PRs against the project rulebook. Three strictness tiers (quick/standard/deep).",
-      "category": ["review", "mariadb"],
-      "tags": ["mariadb-server", "code-review", "pr-review"]
+      "version": "0.1.0",
+      "author": {
+        "name": "Yury Yudin"
+      },
+      "category": "code-review",
+      "tags": ["mariadb-server", "pr-review", "rulebook"],
+      "source": "./plugins/mreview",
+      "homepage": "https://github.com/YuryYudin/MariaDB-skills/tree/main/plugins/mreview"
     }
   ]
 }
